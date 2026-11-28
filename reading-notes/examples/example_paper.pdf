@@ -1,0 +1,153 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Length 8342 >>
+stream
+BT /F1 16.00 Tf 1 0 0 1 50.00 762.00 Tm (Efficient Long-Document Question Answering with Sparse Retrieval) Tj ET
+BT /F1 10.00 Tf 1 0 0 1 50.00 738.00 Tm (A. Researcher, B. Scientist, C. Engineer - Institute of Information Systems) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 50.00 712.00 Tm (Abstract) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 696.00 Tm (Real-world question answering over long documents is limited by context budgets. We study sparse lexical) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 684.00 Tm (retrieval combined with a light reranker for long-document question answering. We evaluate on three public) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 672.00 Tm (benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated questions. Our method,) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 660.00 Tm (SLR-QA \(Sparse Lexical Retrieval for Question Answering\), reduces retrieval cost by 63% while reaching 78.4%) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 648.00 Tm (answer accuracy, 2.1 points above the dense baseline. Results hold under the assumption that documents are) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 636.00 Tm (segmented at section boundaries; without such segmentation accuracy drops to 71.2%. SLR-QA requires an) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 624.00 Tm (English dependency parser and we only evaluated on English documents, which limits generalization.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 50.00 584.00 Tm (1 Introduction) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 569.00 Tm (Long documents routinely exceed the context window) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 557.00 Tm (of current language models, so question answering) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 545.00 Tm (systems must decide which passages to read. Dense) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 533.00 Tm (retrieval \(DR\) is accurate but expensive: encoding) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 521.00 Tm (every section with a neural encoder costs more than) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 509.00 Tm (the answer generation itself. We ask whether sparse) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 497.00 Tm (lexical retrieval can preserve answer coverage while) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 485.00 Tm (cutting cost.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 469.00 Tm (We propose SLR-QA, a two-stage pipeline that) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 457.00 Tm (retrieves with BM25 inside section boundaries and) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 445.00 Tm (reranks the top twenty passages with a small) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 433.00 Tm (cross-encoder. Our contributions are threefold: a) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 421.00 Tm (section-aware sparse index, a cost-controlled) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 409.00 Tm (reranking schedule, and a controlled evaluation on) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 397.00 Tm (three long-document benchmarks.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 50.00 381.00 Tm (2 Related Work) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 366.00 Tm (Dense passage retrieval improves recall over BM25 on) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 354.00 Tm (short passages, but its cost grows linearly with) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 342.00 Tm (document length. Sparse methods such as BM25 remain) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 330.00 Tm (competitive when documents are segmented at natural) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 318.00 Tm (boundaries. Prior work reports that reranking the) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 306.00 Tm (top twenty candidates recovers most of the gap,) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 294.00 Tm (which motivates the budget we use here.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 50.00 278.00 Tm (3 Method) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 263.00 Tm (We segment each document at section boundaries using) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 251.00 Tm (the heading hierarchy recovered from the document) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 239.00 Tm (layout. We use a BM25 index per section and retrieve) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 227.00 Tm (the top two hundred passages. We apply a) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 215.00 Tm (cross-encoder reranker to the top twenty candidates) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 203.00 Tm (and compute answer spans with a span extractor) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 191.00 Tm (trained on SQuAD 2.0.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 175.00 Tm (The reranker requires a dependency parse for each) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 163.00 Tm (candidate sentence. Under the assumption that) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 151.00 Tm (documents follow a consistent section structure, the) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 139.00 Tm (pipeline needs no document-level training, which) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 127.00 Tm (keeps the compute budget fixed across document) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 115.00 Tm (lengths.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 307.50 584.00 Tm (4 Experiments) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 569.00 Tm (We evaluate on three datasets: NQ-Long,) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 557.00 Tm (HotpotQA-Long and ReportQA. We collect n = 1,200) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 545.00 Tm (questions from domain experts, each with a gold) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 533.00 Tm (answer span and a supporting page. We compare) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 521.00 Tm (against a dense retrieval baseline with identical) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 509.00 Tm (reranking, so only the first stage differs.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 493.00 Tm (We train the reranker for three epochs with a batch) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 481.00 Tm (size of 32 and a learning rate of 2e-5. All numbers) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 469.00 Tm (are averaged over five runs; we report standard) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 457.00 Tm (deviations in the appendix.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 307.50 441.00 Tm (5 Results) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 426.00 Tm (SLR-QA achieves 78.4% answer accuracy, 2.1 points) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 414.00 Tm (above the dense baseline of 76.3%, and the) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 402.00 Tm (difference is significant \(p < 0.01\). Retrieval cost) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 390.00 Tm (is reduced by 63% because BM25 runs on section-sized) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 378.00 Tm (units. On ReportQA the gain is larger \(3.4 points\),) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 366.00 Tm (while on HotpotQA-Long the two systems are within) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 354.00 Tm (0.4 points.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 338.00 Tm (Ablations show that section-aware segmentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 326.00 Tm (contributes 3.1 points and the reranker 1.8 points;) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 314.00 Tm (removing both returns the system to the dense) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 302.00 Tm (baseline. Results hold across document lengths from) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 290.00 Tm (8 to 96 pages.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 307.50 274.00 Tm (6 Discussion) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 259.00 Tm (The gains come mostly from segmentation: when) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 247.00 Tm (sections are recovered correctly, BM25 finds the) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 235.00 Tm (gold passage within the first twenty candidates 91%) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 223.00 Tm (of the time. Errors concentrate on tables and) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 211.00 Tm (figures, where our text extraction loses cell) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 199.00 Tm (structure.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 307.50 183.00 Tm (7 Limitations) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 168.00 Tm (SLR-QA requires an English dependency parser, and we) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 156.00 Tm (only evaluated on English documents. Documents) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 144.00 Tm (without section structure degrade to the dense) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 132.00 Tm (baseline. Our extraction does not recover tables, so) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 120.00 Tm (answers grounded in tables are systematically) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 108.00 Tm (missed. We did not test multilingual or scanned) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 307.50 96.00 Tm (documents, which remains future work.) Tj ET
+BT /F1 8 Tf 1 0 0 1 50.00 30 Tm (page 1) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Font << /F1 1 0 R >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 4 0 R /Contents 3 0 R >>
+endobj
+6 0 obj
+<< /Length 1230 >>
+stream
+BT /F1 11.00 Tf 1 0 0 1 50.00 762.00 Tm (8 Conclusion) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 747.00 Tm (Sparse retrieval inside section boundaries is a) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 735.00 Tm (cheap and effective alternative to dense retrieval) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 723.00 Tm (for long-document question answering. The method is) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 711.00 Tm (simple to reproduce and its gains are stable across) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 699.00 Tm (three benchmarks, provided that section boundaries) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 687.00 Tm (are available.) Tj ET
+BT /F1 11.00 Tf 1 0 0 1 50.00 671.00 Tm (References) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 656.00 Tm ([1] A. Author. Dense retrieval for open-domain QA.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 644.00 Tm (In Proceedings of ACL, 2020.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 628.00 Tm ([2] B. Author. BM25 revisited for long documents. In) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 616.00 Tm (Proceedings of SIGIR, 2019.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 600.00 Tm ([3] C. Author. Reranking with cross-encoders.) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 588.00 Tm (arXiv:2104.01234, 2021.) Tj ET
+BT /F1 8 Tf 1 0 0 1 50.00 30 Tm (page 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Font << /F1 1 0 R >> >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 7 0 R /Contents 6 0 R >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000175 00000 n 
+0000008569 00000 n 
+0000008612 00000 n 
+0000008716 00000 n 
+0000009998 00000 n 
+0000010041 00000 n 
+0000010145 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+10194
+%%EOF

@@ -1,0 +1,25 @@
+{
+  "case_id": "example-longdoc-qa",
+  "note": "示例输入：指向自造的双栏示例论文（examples/make_example_paper.py 可复跑生成），不是平台正式案例。",
+  "pdf": "example_paper.pdf",
+  "questions": [
+    "这篇论文的研究问题是什么？",
+    "用了哪些数据集和样本规模？",
+    "方法的核心步骤是什么？",
+    "主要结果的关键数值是多少？",
+    "结论在什么前提下成立？",
+    "作者自己报告的局限有哪些？"
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "status": "success | partial | failed",
+    "paper": "object",
+    "structure": "object",
+    "card": "object",
+    "knowledge_points": "array",
+    "answers": "array",
+    "uncertainty": "array",
+    "limits": "array",
+    "artifacts": "array"
+  }
+}

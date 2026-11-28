@@ -1,0 +1,38 @@
+# reading-notes 运行时资源声明
+#
+# 本 Skill 只使用 Python 标准库（zlib / re / json / statistics / hashlib），
+# 不安装第三方包、不下载数据、不需要网络。因此没有需要额外声明的依赖资源。
+#
+# 直接给 Python 解释器就能跑：
+#   python3 scripts/notes.py --input <paper.pdf | case.json> --out <out_dir>
+#
+# 若评测镜像未自带 python3，请使用镜像自带的 Python 3.9+；脚本不含 3.9 以后的语法特性。
+
+name: reading-notes
+version: 0.1.0
+license: MIT
+
+runtime:
+  language: python
+  python: ">=3.9"
+  entrypoint: scripts/notes.py
+  command: "python3 scripts/notes.py --input {input} --out {out}"
+
+resources: []
+
+# 随作品分发的文本资源（相对本目录）
+files:
+  - SKILL.md
+  - README.md
+  - 提交说明.md
+  - GITHUB_URL.txt
+  - scripts/notes.py
+  - scripts/layout.py
+  - scripts/pdfcore.py
+  - examples/make_example_paper.py
+  - examples/example_paper.pdf
+  - examples/example_case.json
+  - examples/example_out_case/result.json
+  - examples/example_out_case/notes.md
+  - examples/example_out_case/index.jsonl
+  - examples/example_out_case/anchors.json

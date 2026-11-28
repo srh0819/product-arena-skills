@@ -1,0 +1,1163 @@
+{
+ "case_id": "example-longdoc-qa",
+ "status": "success",
+ "skill": {
+  "name": "paper-notes",
+  "version": "0.1.0",
+  "engine": "pure-python PDF parser + layout reconstruction + rule-based notes"
+ },
+ "input": {
+  "file": "example_paper.pdf",
+  "sha256": "9fdf5e141ab13b1695f8d46e284d30ee3fb8b6555797db6b1586dade9f3ebe9f"
+ },
+ "paper": {
+  "pages": 2,
+  "chars": 4688,
+  "language": "en",
+  "text_layer": true,
+  "title": "Efficient Long-Document Question Answering with Sparse Retrieval",
+  "authors": "A. Researcher, B. Scientist, C. Engineer - Institute of Information Systems",
+  "year": null
+ },
+ "structure": {
+  "sections": [
+   {
+    "id": "s01",
+    "title": "Abstract",
+    "kind": "abstract",
+    "level": 1,
+    "anchor": "p1b3",
+    "page": 1,
+    "blocks": [
+     "p1b4"
+    ],
+    "body": "Real-world question answering over long documents is limited by context budgets.",
+    "char_count": 738
+   },
+   {
+    "id": "s02",
+    "title": "1 Introduction",
+    "kind": "introduction",
+    "level": 1,
+    "anchor": "p1b5",
+    "page": 1,
+    "blocks": [
+     "p1b6",
+     "p1b7"
+    ],
+    "body": "Long documents routinely exceed the context window of current language models, so question answering systems must decide which passages to read.",
+    "char_count": 691
+   },
+   {
+    "id": "s03",
+    "title": "2 Related Work",
+    "kind": "related_work",
+    "level": 1,
+    "anchor": "p1b8",
+    "page": 1,
+    "blocks": [
+     "p1b9"
+    ],
+    "body": "Dense passage retrieval improves recall over BM25 on short passages, but its cost grows linearly with document length.",
+    "char_count": 343
+   },
+   {
+    "id": "s04",
+    "title": "3 Method",
+    "kind": "method",
+    "level": 1,
+    "anchor": "p1b10",
+    "page": 1,
+    "blocks": [
+     "p1b11",
+     "p1b12",
+     "p1b13"
+    ],
+    "body": "We segment each document at section boundaries using the heading hierarchy recovered from the document layout.",
+    "char_count": 578
+   },
+   {
+    "id": "s05",
+    "title": "4 Experiments",
+    "kind": "experiments",
+    "level": 1,
+    "anchor": "p1b14",
+    "page": 1,
+    "blocks": [
+     "p1b15",
+     "p1b16"
+    ],
+    "body": "We evaluate on three datasets: NQ-Long, HotpotQA-Long and ReportQA.",
+    "char_count": 456
+   },
+   {
+    "id": "s06",
+    "title": "5 Results",
+    "kind": "results",
+    "level": 1,
+    "anchor": "p1b17",
+    "page": 1,
+    "blocks": [
+     "p1b18",
+     "p1b19"
+    ],
+    "body": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+    "char_count": 524
+   },
+   {
+    "id": "s07",
+    "title": "6 Discussion",
+    "kind": "discussion",
+    "level": 1,
+    "anchor": "p1b20",
+    "page": 1,
+    "blocks": [
+     "p1b21"
+    ],
+    "body": "The gains come mostly from segmentation: when sections are recovered correctly, BM25 finds the gold passage within the first twenty candidates 91% of the time.",
+    "char_count": 249
+   },
+   {
+    "id": "s08",
+    "title": "7 Limitations",
+    "kind": "limitations",
+    "level": 1,
+    "anchor": "p1b22",
+    "page": 1,
+    "blocks": [
+     "p1b23"
+    ],
+    "body": "SLR-QA requires an English dependency parser, and we only evaluated on English documents.",
+    "char_count": 331
+   },
+   {
+    "id": "s09",
+    "title": "8 Conclusion",
+    "kind": "conclusion",
+    "level": 1,
+    "anchor": "p2b1",
+    "page": 2,
+    "blocks": [
+     "p2b2"
+    ],
+    "body": "Sparse retrieval inside section boundaries is a cheap and effective alternative to dense retrieval for long-document question answering.",
+    "char_count": 268
+   },
+   {
+    "id": "s10",
+    "title": "References",
+    "kind": "references",
+    "level": 1,
+    "anchor": "p2b3",
+    "page": 2,
+    "blocks": [
+     "p2b4",
+     "p2b5",
+     "p2b6",
+     "p2b7"
+    ],
+    "body": "Dense retrieval for open-domain QA.",
+    "char_count": 237
+   }
+  ],
+  "order": "原文顺序",
+  "alignment": "标题块定位，不套模板",
+  "section_count": 10
+ },
+ "card": {
+  "research_question": {
+   "label": "研究问题/目标",
+   "status": "reported",
+   "value": "We study sparse lexical retrieval combined with a light reranker for long-document question answering.",
+   "evidence": [
+    {
+     "anchor": "p1b4#81-183",
+     "page": 1,
+     "section": "abstract",
+     "quote": "We study sparse lexical retrieval combined with a light reranker for long-document question answering."
+    },
+    {
+     "anchor": "p1b7#0-154",
+     "page": 1,
+     "section": "introduction",
+     "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "data": {
+   "label": "数据/样本/材料",
+   "status": "reported",
+   "value": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page.",
+   "evidence": [
+    {
+     "anchor": "p1b15#68-171",
+     "page": 1,
+     "section": "experiments",
+     "quote": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page."
+    },
+    {
+     "anchor": "p1b4#184-308",
+     "page": 1,
+     "section": "abstract",
+     "quote": "We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated questions."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "method": {
+   "label": "方法与关键步骤",
+   "status": "reported",
+   "value": "We use a BM25 index per section and retrieve the top two hundred passages.",
+   "evidence": [
+    {
+     "anchor": "p1b11#111-185",
+     "page": 1,
+     "section": "method",
+     "quote": "We use a BM25 index per section and retrieve the top two hundred passages."
+    },
+    {
+     "anchor": "p1b11#186-317",
+     "page": 1,
+     "section": "method",
+     "quote": "We apply a cross-encoder reranker to the top twenty candidates and compute answer spans with a span extractor trained on SQuAD 2.0."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "conditions": {
+   "label": "结论成立的前提条件",
+   "status": "reported",
+   "value": "The reranker requires a dependency parse for each candidate sentence.",
+   "evidence": [
+    {
+     "anchor": "p1b12#0-69",
+     "page": 1,
+     "section": "method",
+     "quote": "The reranker requires a dependency parse for each candidate sentence."
+    },
+    {
+     "anchor": "p1b12#70-253",
+     "page": 1,
+     "section": "method",
+     "quote": "Under the assumption that documents follow a consistent section structure, the pipeline needs no document-level training, which keeps the compute budget fixed across document lengths."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "findings": {
+   "label": "主要发现与关键数值",
+   "status": "reported",
+   "value": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+   "evidence": [
+    {
+     "anchor": "p1b18#0-130",
+     "page": 1,
+     "section": "results",
+     "quote": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01)."
+    },
+    {
+     "anchor": "p1b18#131-205",
+     "page": 1,
+     "section": "results",
+     "quote": "Retrieval cost is reduced by 63% because BM25 runs on section-sized units."
+    },
+    {
+     "anchor": "p1b4#309-483",
+     "page": 1,
+     "section": "abstract",
+     "quote": "Our method, SLR-QA (Sparse Lexical Retrieval for Question Answering), reduces retrieval cost by 63% while reaching 78.4% answer accuracy, 2.1 points above the dense baseline."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "limitations": {
+   "label": "局限与未报告项",
+   "status": "reported",
+   "value": "We did not test multilingual or scanned documents, which remains future work.",
+   "evidence": [
+    {
+     "anchor": "p1b23#254-331",
+     "page": 1,
+     "section": "limitations",
+     "quote": "We did not test multilingual or scanned documents, which remains future work."
+    },
+    {
+     "anchor": "p1b23#0-89",
+     "page": 1,
+     "section": "limitations",
+     "quote": "SLR-QA requires an English dependency parser, and we only evaluated on English documents."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  },
+  "contributions": {
+   "label": "贡献清单",
+   "status": "reported",
+   "value": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder.",
+   "evidence": [
+    {
+     "anchor": "p1b7#0-154",
+     "page": 1,
+     "section": "introduction",
+     "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+    },
+    {
+     "anchor": "p1b7#155-318",
+     "page": 1,
+     "section": "introduction",
+     "quote": "Our contributions are threefold: a section-aware sparse index, a cost-controlled reranking schedule, and a controlled evaluation on three long-document benchmarks."
+    }
+   ],
+   "confidence": "high",
+   "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+   "machine_checkable": true
+  }
+ },
+ "knowledge_points": [
+  {
+   "id": "kp01",
+   "type": "acronym",
+   "term": "SLR-QA",
+   "definition": "Sparse Lexical Retrieval for Question Answering",
+   "aliases": [],
+   "evidence": [
+    {
+     "anchor": "p1b4",
+     "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+     "page": 1
+    }
+   ],
+   "confidence": "high",
+   "machine_checkable": true
+  },
+  {
+   "id": "kp02",
+   "type": "metric",
+   "term": "ACCURACY",
+   "definition": "78.4% answer accuracy",
+   "aliases": [],
+   "evidence": [
+    {
+     "anchor": "p1b4",
+     "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+     "page": 1
+    }
+   ],
+   "confidence": "high",
+   "machine_checkable": true
+  },
+  {
+   "id": "kp03",
+   "type": "dataset",
+   "term": "NQ-Long",
+   "definition": "论文使用的数据集/语料：NQ-Long",
+   "aliases": [],
+   "evidence": [
+    {
+     "anchor": "p1b4",
+     "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+     "page": 1
+    }
+   ],
+   "confidence": "high",
+   "machine_checkable": true
+  },
+  {
+   "id": "kp04",
+   "type": "dataset",
+   "term": "HotpotQA-Long",
+   "definition": "论文使用的数据集/语料：HotpotQA-Long",
+   "aliases": [],
+   "evidence": [
+    {
+     "anchor": "p1b4",
+     "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+     "page": 1
+    }
+   ],
+   "confidence": "high",
+   "machine_checkable": true
+  },
+  {
+   "id": "kp05",
+   "type": "dataset",
+   "term": "ReportQA",
+   "definition": "论文使用的数据集/语料：ReportQA",
+   "aliases": [],
+   "evidence": [
+    {
+     "anchor": "p1b4",
+     "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+     "page": 1
+    }
+   ],
+   "confidence": "high",
+   "machine_checkable": true
+  }
+ ],
+ "answers": [
+  {
+   "question": "这篇论文的研究问题是什么？",
+   "answer": "We study sparse lexical retrieval combined with a light reranker for long-document question answering.",
+   "answer_type": "field:research_question",
+   "anchors": [
+    "p1b4#81-183",
+    "p1b7#0-154"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b4#81-183",
+     "page": 1,
+     "section": "abstract",
+     "quote": "We study sparse lexical retrieval combined with a light reranker for long-document question answering."
+    },
+    {
+     "anchor": "p1b7#0-154",
+     "page": 1,
+     "section": "introduction",
+     "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  },
+  {
+   "question": "用了哪些数据集和样本规模？",
+   "answer": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page.",
+   "answer_type": "field:data",
+   "anchors": [
+    "p1b15#68-171",
+    "p1b4#184-308"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b15#68-171",
+     "page": 1,
+     "section": "experiments",
+     "quote": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page."
+    },
+    {
+     "anchor": "p1b4#184-308",
+     "page": 1,
+     "section": "abstract",
+     "quote": "We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated questions."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  },
+  {
+   "question": "方法的核心步骤是什么？",
+   "answer": "We use a BM25 index per section and retrieve the top two hundred passages.",
+   "answer_type": "field:method",
+   "anchors": [
+    "p1b11#111-185",
+    "p1b11#186-317"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b11#111-185",
+     "page": 1,
+     "section": "method",
+     "quote": "We use a BM25 index per section and retrieve the top two hundred passages."
+    },
+    {
+     "anchor": "p1b11#186-317",
+     "page": 1,
+     "section": "method",
+     "quote": "We apply a cross-encoder reranker to the top twenty candidates and compute answer spans with a span extractor trained on SQuAD 2.0."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  },
+  {
+   "question": "主要结果的关键数值是多少？",
+   "answer": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+   "answer_type": "field:findings",
+   "anchors": [
+    "p1b18#0-130",
+    "p1b18#131-205",
+    "p1b4#309-483"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b18#0-130",
+     "page": 1,
+     "section": "results",
+     "quote": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01)."
+    },
+    {
+     "anchor": "p1b18#131-205",
+     "page": 1,
+     "section": "results",
+     "quote": "Retrieval cost is reduced by 63% because BM25 runs on section-sized units."
+    },
+    {
+     "anchor": "p1b4#309-483",
+     "page": 1,
+     "section": "abstract",
+     "quote": "Our method, SLR-QA (Sparse Lexical Retrieval for Question Answering), reduces retrieval cost by 63% while reaching 78.4% answer accuracy, 2.1 points above the dense baseline."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  },
+  {
+   "question": "结论在什么前提下成立？",
+   "answer": "The reranker requires a dependency parse for each candidate sentence.",
+   "answer_type": "field:conditions",
+   "anchors": [
+    "p1b12#0-69",
+    "p1b12#70-253"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b12#0-69",
+     "page": 1,
+     "section": "method",
+     "quote": "The reranker requires a dependency parse for each candidate sentence."
+    },
+    {
+     "anchor": "p1b12#70-253",
+     "page": 1,
+     "section": "method",
+     "quote": "Under the assumption that documents follow a consistent section structure, the pipeline needs no document-level training, which keeps the compute budget fixed across document lengths."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  },
+  {
+   "question": "作者自己报告的局限有哪些？",
+   "answer": "We did not test multilingual or scanned documents, which remains future work.",
+   "answer_type": "field:limitations",
+   "anchors": [
+    "p1b23#254-331",
+    "p1b23#0-89"
+   ],
+   "evidence": [
+    {
+     "anchor": "p1b23#254-331",
+     "page": 1,
+     "section": "limitations",
+     "quote": "We did not test multilingual or scanned documents, which remains future work."
+    },
+    {
+     "anchor": "p1b23#0-89",
+     "page": 1,
+     "section": "limitations",
+     "quote": "SLR-QA requires an English dependency parser, and we only evaluated on English documents."
+    }
+   ],
+   "confidence": "high",
+   "uncertainty": []
+  }
+ ],
+ "uncertainty": [],
+ "limits": [],
+ "change_records": [],
+ "anchor_check": {
+  "total": 33,
+  "valid": 33,
+  "relocated": 0,
+  "dropped": 0,
+  "validity_rate": 1.0
+ },
+ "artifacts": {
+  "notes_md": "notes.md",
+  "index_jsonl": "index.jsonl",
+  "anchors_json": "anchors.json"
+ },
+ "summary": {
+  "sections": 10,
+  "knowledge_points": 5,
+  "field_reported": 7,
+  "anchors": 33,
+  "anchor_validity": 1.0,
+  "answers": 6,
+  "elapsed_s": 0.0
+ },
+ "output_contract": {
+  "case_id": "example-longdoc-qa",
+  "status": "success",
+  "paper": {
+   "pages": 2,
+   "chars": 4688,
+   "language": "en",
+   "text_layer": true,
+   "title": "Efficient Long-Document Question Answering with Sparse Retrieval",
+   "authors": "A. Researcher, B. Scientist, C. Engineer - Institute of Information Systems",
+   "year": null
+  },
+  "structure": {
+   "sections": [
+    {
+     "id": "s01",
+     "title": "Abstract",
+     "kind": "abstract",
+     "level": 1,
+     "anchor": "p1b3",
+     "page": 1,
+     "blocks": [
+      "p1b4"
+     ],
+     "body": "Real-world question answering over long documents is limited by context budgets.",
+     "char_count": 738
+    },
+    {
+     "id": "s02",
+     "title": "1 Introduction",
+     "kind": "introduction",
+     "level": 1,
+     "anchor": "p1b5",
+     "page": 1,
+     "blocks": [
+      "p1b6",
+      "p1b7"
+     ],
+     "body": "Long documents routinely exceed the context window of current language models, so question answering systems must decide which passages to read.",
+     "char_count": 691
+    },
+    {
+     "id": "s03",
+     "title": "2 Related Work",
+     "kind": "related_work",
+     "level": 1,
+     "anchor": "p1b8",
+     "page": 1,
+     "blocks": [
+      "p1b9"
+     ],
+     "body": "Dense passage retrieval improves recall over BM25 on short passages, but its cost grows linearly with document length.",
+     "char_count": 343
+    },
+    {
+     "id": "s04",
+     "title": "3 Method",
+     "kind": "method",
+     "level": 1,
+     "anchor": "p1b10",
+     "page": 1,
+     "blocks": [
+      "p1b11",
+      "p1b12",
+      "p1b13"
+     ],
+     "body": "We segment each document at section boundaries using the heading hierarchy recovered from the document layout.",
+     "char_count": 578
+    },
+    {
+     "id": "s05",
+     "title": "4 Experiments",
+     "kind": "experiments",
+     "level": 1,
+     "anchor": "p1b14",
+     "page": 1,
+     "blocks": [
+      "p1b15",
+      "p1b16"
+     ],
+     "body": "We evaluate on three datasets: NQ-Long, HotpotQA-Long and ReportQA.",
+     "char_count": 456
+    },
+    {
+     "id": "s06",
+     "title": "5 Results",
+     "kind": "results",
+     "level": 1,
+     "anchor": "p1b17",
+     "page": 1,
+     "blocks": [
+      "p1b18",
+      "p1b19"
+     ],
+     "body": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+     "char_count": 524
+    },
+    {
+     "id": "s07",
+     "title": "6 Discussion",
+     "kind": "discussion",
+     "level": 1,
+     "anchor": "p1b20",
+     "page": 1,
+     "blocks": [
+      "p1b21"
+     ],
+     "body": "The gains come mostly from segmentation: when sections are recovered correctly, BM25 finds the gold passage within the first twenty candidates 91% of the time.",
+     "char_count": 249
+    },
+    {
+     "id": "s08",
+     "title": "7 Limitations",
+     "kind": "limitations",
+     "level": 1,
+     "anchor": "p1b22",
+     "page": 1,
+     "blocks": [
+      "p1b23"
+     ],
+     "body": "SLR-QA requires an English dependency parser, and we only evaluated on English documents.",
+     "char_count": 331
+    },
+    {
+     "id": "s09",
+     "title": "8 Conclusion",
+     "kind": "conclusion",
+     "level": 1,
+     "anchor": "p2b1",
+     "page": 2,
+     "blocks": [
+      "p2b2"
+     ],
+     "body": "Sparse retrieval inside section boundaries is a cheap and effective alternative to dense retrieval for long-document question answering.",
+     "char_count": 268
+    },
+    {
+     "id": "s10",
+     "title": "References",
+     "kind": "references",
+     "level": 1,
+     "anchor": "p2b3",
+     "page": 2,
+     "blocks": [
+      "p2b4",
+      "p2b5",
+      "p2b6",
+      "p2b7"
+     ],
+     "body": "Dense retrieval for open-domain QA.",
+     "char_count": 237
+    }
+   ],
+   "order": "原文顺序",
+   "alignment": "标题块定位，不套模板",
+   "section_count": 10
+  },
+  "card": {
+   "research_question": {
+    "label": "研究问题/目标",
+    "status": "reported",
+    "value": "We study sparse lexical retrieval combined with a light reranker for long-document question answering.",
+    "evidence": [
+     {
+      "anchor": "p1b4#81-183",
+      "page": 1,
+      "section": "abstract",
+      "quote": "We study sparse lexical retrieval combined with a light reranker for long-document question answering."
+     },
+     {
+      "anchor": "p1b7#0-154",
+      "page": 1,
+      "section": "introduction",
+      "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "data": {
+    "label": "数据/样本/材料",
+    "status": "reported",
+    "value": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page.",
+    "evidence": [
+     {
+      "anchor": "p1b15#68-171",
+      "page": 1,
+      "section": "experiments",
+      "quote": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page."
+     },
+     {
+      "anchor": "p1b4#184-308",
+      "page": 1,
+      "section": "abstract",
+      "quote": "We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated questions."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "method": {
+    "label": "方法与关键步骤",
+    "status": "reported",
+    "value": "We use a BM25 index per section and retrieve the top two hundred passages.",
+    "evidence": [
+     {
+      "anchor": "p1b11#111-185",
+      "page": 1,
+      "section": "method",
+      "quote": "We use a BM25 index per section and retrieve the top two hundred passages."
+     },
+     {
+      "anchor": "p1b11#186-317",
+      "page": 1,
+      "section": "method",
+      "quote": "We apply a cross-encoder reranker to the top twenty candidates and compute answer spans with a span extractor trained on SQuAD 2.0."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "conditions": {
+    "label": "结论成立的前提条件",
+    "status": "reported",
+    "value": "The reranker requires a dependency parse for each candidate sentence.",
+    "evidence": [
+     {
+      "anchor": "p1b12#0-69",
+      "page": 1,
+      "section": "method",
+      "quote": "The reranker requires a dependency parse for each candidate sentence."
+     },
+     {
+      "anchor": "p1b12#70-253",
+      "page": 1,
+      "section": "method",
+      "quote": "Under the assumption that documents follow a consistent section structure, the pipeline needs no document-level training, which keeps the compute budget fixed across document lengths."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "findings": {
+    "label": "主要发现与关键数值",
+    "status": "reported",
+    "value": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+    "evidence": [
+     {
+      "anchor": "p1b18#0-130",
+      "page": 1,
+      "section": "results",
+      "quote": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01)."
+     },
+     {
+      "anchor": "p1b18#131-205",
+      "page": 1,
+      "section": "results",
+      "quote": "Retrieval cost is reduced by 63% because BM25 runs on section-sized units."
+     },
+     {
+      "anchor": "p1b4#309-483",
+      "page": 1,
+      "section": "abstract",
+      "quote": "Our method, SLR-QA (Sparse Lexical Retrieval for Question Answering), reduces retrieval cost by 63% while reaching 78.4% answer accuracy, 2.1 points above the dense baseline."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "limitations": {
+    "label": "局限与未报告项",
+    "status": "reported",
+    "value": "We did not test multilingual or scanned documents, which remains future work.",
+    "evidence": [
+     {
+      "anchor": "p1b23#254-331",
+      "page": 1,
+      "section": "limitations",
+      "quote": "We did not test multilingual or scanned documents, which remains future work."
+     },
+     {
+      "anchor": "p1b23#0-89",
+      "page": 1,
+      "section": "limitations",
+      "quote": "SLR-QA requires an English dependency parser, and we only evaluated on English documents."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   },
+   "contributions": {
+    "label": "贡献清单",
+    "status": "reported",
+    "value": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder.",
+    "evidence": [
+     {
+      "anchor": "p1b7#0-154",
+      "page": 1,
+      "section": "introduction",
+      "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+     },
+     {
+      "anchor": "p1b7#155-318",
+      "page": 1,
+      "section": "introduction",
+      "quote": "Our contributions are threefold: a section-aware sparse index, a cost-controlled reranking schedule, and a controlled evaluation on three long-document benchmarks."
+     }
+    ],
+    "confidence": "high",
+    "rule": "cue-pattern + section-priority（规则可复跑，非人工补写）",
+    "machine_checkable": true
+   }
+  },
+  "knowledge_points": [
+   {
+    "id": "kp01",
+    "type": "acronym",
+    "term": "SLR-QA",
+    "definition": "Sparse Lexical Retrieval for Question Answering",
+    "aliases": [],
+    "evidence": [
+     {
+      "anchor": "p1b4",
+      "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+      "page": 1
+     }
+    ],
+    "confidence": "high",
+    "machine_checkable": true
+   },
+   {
+    "id": "kp02",
+    "type": "metric",
+    "term": "ACCURACY",
+    "definition": "78.4% answer accuracy",
+    "aliases": [],
+    "evidence": [
+     {
+      "anchor": "p1b4",
+      "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+      "page": 1
+     }
+    ],
+    "confidence": "high",
+    "machine_checkable": true
+   },
+   {
+    "id": "kp03",
+    "type": "dataset",
+    "term": "NQ-Long",
+    "definition": "论文使用的数据集/语料：NQ-Long",
+    "aliases": [],
+    "evidence": [
+     {
+      "anchor": "p1b4",
+      "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+      "page": 1
+     }
+    ],
+    "confidence": "high",
+    "machine_checkable": true
+   },
+   {
+    "id": "kp04",
+    "type": "dataset",
+    "term": "HotpotQA-Long",
+    "definition": "论文使用的数据集/语料：HotpotQA-Long",
+    "aliases": [],
+    "evidence": [
+     {
+      "anchor": "p1b4",
+      "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+      "page": 1
+     }
+    ],
+    "confidence": "high",
+    "machine_checkable": true
+   },
+   {
+    "id": "kp05",
+    "type": "dataset",
+    "term": "ReportQA",
+    "definition": "论文使用的数据集/语料：ReportQA",
+    "aliases": [],
+    "evidence": [
+     {
+      "anchor": "p1b4",
+      "quote": "Real-world question answering over long documents is limited by context budgets. We study sparse lexical retrieval combined with a light reranker for long-document question answering. We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated qu",
+      "page": 1
+     }
+    ],
+    "confidence": "high",
+    "machine_checkable": true
+   }
+  ],
+  "answers": [
+   {
+    "question": "这篇论文的研究问题是什么？",
+    "answer": "We study sparse lexical retrieval combined with a light reranker for long-document question answering.",
+    "answer_type": "field:research_question",
+    "anchors": [
+     "p1b4#81-183",
+     "p1b7#0-154"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b4#81-183",
+      "page": 1,
+      "section": "abstract",
+      "quote": "We study sparse lexical retrieval combined with a light reranker for long-document question answering."
+     },
+     {
+      "anchor": "p1b7#0-154",
+      "page": 1,
+      "section": "introduction",
+      "quote": "We propose SLR-QA, a two-stage pipeline that retrieves with BM25 inside section boundaries and reranks the top twenty passages with a small cross-encoder."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   },
+   {
+    "question": "用了哪些数据集和样本规模？",
+    "answer": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page.",
+    "answer_type": "field:data",
+    "anchors": [
+     "p1b15#68-171",
+     "p1b4#184-308"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b15#68-171",
+      "page": 1,
+      "section": "experiments",
+      "quote": "We collect n = 1,200 questions from domain experts, each with a gold answer span and a supporting page."
+     },
+     {
+      "anchor": "p1b4#184-308",
+      "page": 1,
+      "section": "abstract",
+      "quote": "We evaluate on three public benchmarks: NQ-Long, HotpotQA-Long and ReportQA, and we collect 1,200 human-annotated questions."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   },
+   {
+    "question": "方法的核心步骤是什么？",
+    "answer": "We use a BM25 index per section and retrieve the top two hundred passages.",
+    "answer_type": "field:method",
+    "anchors": [
+     "p1b11#111-185",
+     "p1b11#186-317"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b11#111-185",
+      "page": 1,
+      "section": "method",
+      "quote": "We use a BM25 index per section and retrieve the top two hundred passages."
+     },
+     {
+      "anchor": "p1b11#186-317",
+      "page": 1,
+      "section": "method",
+      "quote": "We apply a cross-encoder reranker to the top twenty candidates and compute answer spans with a span extractor trained on SQuAD 2.0."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   },
+   {
+    "question": "主要结果的关键数值是多少？",
+    "answer": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01).",
+    "answer_type": "field:findings",
+    "anchors": [
+     "p1b18#0-130",
+     "p1b18#131-205",
+     "p1b4#309-483"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b18#0-130",
+      "page": 1,
+      "section": "results",
+      "quote": "SLR-QA achieves 78.4% answer accuracy, 2.1 points above the dense baseline of 76.3%, and the difference is significant (p < 0.01)."
+     },
+     {
+      "anchor": "p1b18#131-205",
+      "page": 1,
+      "section": "results",
+      "quote": "Retrieval cost is reduced by 63% because BM25 runs on section-sized units."
+     },
+     {
+      "anchor": "p1b4#309-483",
+      "page": 1,
+      "section": "abstract",
+      "quote": "Our method, SLR-QA (Sparse Lexical Retrieval for Question Answering), reduces retrieval cost by 63% while reaching 78.4% answer accuracy, 2.1 points above the dense baseline."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   },
+   {
+    "question": "结论在什么前提下成立？",
+    "answer": "The reranker requires a dependency parse for each candidate sentence.",
+    "answer_type": "field:conditions",
+    "anchors": [
+     "p1b12#0-69",
+     "p1b12#70-253"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b12#0-69",
+      "page": 1,
+      "section": "method",
+      "quote": "The reranker requires a dependency parse for each candidate sentence."
+     },
+     {
+      "anchor": "p1b12#70-253",
+      "page": 1,
+      "section": "method",
+      "quote": "Under the assumption that documents follow a consistent section structure, the pipeline needs no document-level training, which keeps the compute budget fixed across document lengths."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   },
+   {
+    "question": "作者自己报告的局限有哪些？",
+    "answer": "We did not test multilingual or scanned documents, which remains future work.",
+    "answer_type": "field:limitations",
+    "anchors": [
+     "p1b23#254-331",
+     "p1b23#0-89"
+    ],
+    "evidence": [
+     {
+      "anchor": "p1b23#254-331",
+      "page": 1,
+      "section": "limitations",
+      "quote": "We did not test multilingual or scanned documents, which remains future work."
+     },
+     {
+      "anchor": "p1b23#0-89",
+      "page": 1,
+      "section": "limitations",
+      "quote": "SLR-QA requires an English dependency parser, and we only evaluated on English documents."
+     }
+    ],
+    "confidence": "high",
+    "uncertainty": []
+   }
+  ],
+  "uncertainty": [],
+  "limits": [],
+  "artifacts": {
+   "notes_md": "notes.md",
+   "index_jsonl": "index.jsonl",
+   "anchors_json": "anchors.json"
+  }
+ },
+ "elapsed_s": 0.0
+}

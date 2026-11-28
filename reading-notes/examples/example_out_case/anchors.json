@@ -1,0 +1,10 @@
+{
+ "anchor_check": {
+  "total": 33,
+  "valid": 33,
+  "relocated": 0,
+  "dropped": 0,
+  "validity_rate": 1.0
+ },
+ "change_records": []
+}

@@ -23,3 +23,4 @@
 ## 联系
 
 作者：srh0819 <2026110067@buct.edu.cn>
+- [`reading-notes`](https://github.com/srh0819/product-arena-skills/tree/main/reading-notes) — 阅读10｜文献总结与结构化笔记：论文 PDF → 可复核的结构化笔记（章节树、七要素卡片、知识点、带锚点问答；纯 Python 标准库）
