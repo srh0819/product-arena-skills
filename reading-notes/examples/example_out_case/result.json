@@ -589,7 +589,7 @@
   "anchors": 33,
   "anchor_validity": 1.0,
   "answers": 6,
-  "elapsed_s": 0.0
+  "elapsed_s": 0.1
  },
  "output_contract": {
   "case_id": "example-longdoc-qa",
@@ -1159,5 +1159,5 @@
    "anchors_json": "anchors.json"
   }
  },
- "elapsed_s": 0.0
+ "elapsed_s": 0.1
 }

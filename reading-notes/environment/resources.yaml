@@ -34,5 +34,4 @@ files:
   - examples/example_case.json
   - examples/example_out_case/result.json
   - examples/example_out_case/notes.md
-  - examples/example_out_case/index.jsonl
   - examples/example_out_case/anchors.json

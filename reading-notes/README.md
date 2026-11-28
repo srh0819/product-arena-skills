@@ -94,6 +94,8 @@ out/
 └── anchors.json     # 锚点 → 原文位置与校验结果
 ```
 
+> 提交包里不带 `index.jsonl`：平台的提交预检不接受 `.jsonl` 类型（会判“格式不匹配”），它只由 `notes.py` 在运行时生成。
+
 ## 示例：自造双栏论文上的表现
 
 `examples/example_paper.pdf` 是为验证流程自造的 2 页双栏论文（标题 *Efficient Long-Document Question Answering with Sparse Retrieval*），**不是任何真实论文**，也不冒充平台案例。

@@ -59,7 +59,6 @@ examples/example_paper.pdf
 examples/example_case.json
 examples/example_out_case/result.json
 examples/example_out_case/notes.md
-examples/example_out_case/index.jsonl
 examples/example_out_case/anchors.json
 environment/resources.yaml
 ```
@@ -68,4 +67,5 @@ environment/resources.yaml
 
 - 没有把"平台固定案例"的答案写进作品：所有示例都是自造文本。
 - 没有声明任何基准分数：本作品不产生 benchmark 数字，`examples` 里的表格是自造样例上的自测指标。
+- 提交包内不含 `.jsonl`：平台提交预检不接受该类型，`index.jsonl` 只在运行时由 `notes.py` 生成，不随包分发。
 - 没有引入网络依赖或第三方包，避免评测环境装包失败导致"跑不起来"。
