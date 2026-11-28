@@ -1,0 +1,355 @@
+{
+ "case_id": "demo-two-col",
+ "status": "success",
+ "input": {
+  "file": "two-col.pdf",
+  "sha256": "d0a0a647b92a12cfea25c4af924db66d925f51dc656800690a695f5ae0d3a7b5",
+  "pages": 1
+ },
+ "engine": {
+  "name": "pdf-skill",
+  "version": "0.1.0",
+  "backend": "pure-python",
+  "dependencies": [
+   "python>=3.8 stdlib only"
+  ]
+ },
+ "document": {
+  "page_count": 1,
+  "pages": [
+   {
+    "page": 1,
+    "width": 595.0,
+    "height": 842.0,
+    "columns": 2,
+    "body_size": 9.0,
+    "blocks": [
+     {
+      "id": "p1b1",
+      "kind": "page_header",
+      "column": 1,
+      "bbox": [
+       50.0,
+       802.0,
+       150.0,
+       810.0
+      ],
+      "lines": 1,
+      "text": "Two Column Sample page 1"
+     },
+     {
+      "id": "p1b2",
+      "kind": "heading",
+      "column": 1,
+      "bbox": [
+       50.0,
+       762.0,
+       178.0,
+       778.0
+      ],
+      "lines": 1,
+      "text": "Two Column Paper"
+     },
+     {
+      "id": "p1b3",
+      "kind": "caption",
+      "column": 1,
+      "bbox": [
+       50.0,
+       722.0,
+       162.5,
+       731.0
+      ],
+      "lines": 1,
+      "text": "Table 1: ablation results"
+     },
+     {
+      "id": "p1b4",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       710.0,
+       149.0,
+       719.0
+      ],
+      "lines": 1,
+      "text": "C1 L02 w21 w22 w23 w24"
+     },
+     {
+      "id": "p1b5",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       698.0,
+       149.0,
+       707.0
+      ],
+      "lines": 1,
+      "text": "C1 L03 w31 w32 w33 w34"
+     },
+     {
+      "id": "p1b6",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       686.0,
+       149.0,
+       695.0
+      ],
+      "lines": 1,
+      "text": "C1 L04 w41 w42 w43 w44"
+     },
+     {
+      "id": "p1b7",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       674.0,
+       149.0,
+       683.0
+      ],
+      "lines": 1,
+      "text": "C1 L05 w51 w52 w53 w54"
+     },
+     {
+      "id": "p1b8",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       662.0,
+       149.0,
+       671.0
+      ],
+      "lines": 1,
+      "text": "C1 L06 w61 w62 w63 w64"
+     },
+     {
+      "id": "p1b9",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       650.0,
+       149.0,
+       659.0
+      ],
+      "lines": 1,
+      "text": "C1 L07 w71 w72 w73 w74"
+     },
+     {
+      "id": "p1b10",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       638.0,
+       149.0,
+       647.0
+      ],
+      "lines": 1,
+      "text": "C1 L08 w81 w82 w83 w84"
+     },
+     {
+      "id": "p1b11",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       626.0,
+       149.0,
+       635.0
+      ],
+      "lines": 1,
+      "text": "C1 L09 w91 w92 w93 w94"
+     },
+     {
+      "id": "p1b12",
+      "kind": "paragraph",
+      "column": 1,
+      "bbox": [
+       50.0,
+       470.0,
+       167.0,
+       623.0
+      ],
+      "lines": 13,
+      "text": "C1 L10 w101 w102 w103 w104 C1 L11 w111 w112 w113 w114 C1 L12 w121 w122 w123 w124 C1 L13 w131 w132 w133 w134 C1 L14 w141 w142 w143 w144 C1 L15 w151 w152 w153 w154 C1 L16 w161 w162 w163 w164 C1 L17 w171 w172 w173 w174 C1 L18 w181 w182 w183 w184 C1 L19 w191 w192 w193 w194 C1 L20 w201 w202 w203 w204 C1 L21 w211 w212 w213 w214 C1 L22 w221 w222 w223 w224"
+     },
+     {
+      "id": "p1b13",
+      "kind": "page_footer",
+      "column": 1,
+      "bbox": [
+       50.0,
+       30.0,
+       74.0,
+       38.0
+      ],
+      "lines": 1,
+      "text": "page 1"
+     },
+     {
+      "id": "p1b14",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       722.0,
+       407.5,
+       731.0
+      ],
+      "lines": 1,
+      "text": "C2 L01 w11 w12 w13 w14"
+     },
+     {
+      "id": "p1b15",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       710.0,
+       407.5,
+       719.0
+      ],
+      "lines": 1,
+      "text": "C2 L02 w21 w22 w23 w24"
+     },
+     {
+      "id": "p1b16",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       698.0,
+       407.5,
+       707.0
+      ],
+      "lines": 1,
+      "text": "C2 L03 w31 w32 w33 w34"
+     },
+     {
+      "id": "p1b17",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       686.0,
+       407.5,
+       695.0
+      ],
+      "lines": 1,
+      "text": "C2 L04 w41 w42 w43 w44"
+     },
+     {
+      "id": "p1b18",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       674.0,
+       407.5,
+       683.0
+      ],
+      "lines": 1,
+      "text": "C2 L05 w51 w52 w53 w54"
+     },
+     {
+      "id": "p1b19",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       662.0,
+       407.5,
+       671.0
+      ],
+      "lines": 1,
+      "text": "C2 L06 w61 w62 w63 w64"
+     },
+     {
+      "id": "p1b20",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       650.0,
+       407.5,
+       659.0
+      ],
+      "lines": 1,
+      "text": "C2 L07 w71 w72 w73 w74"
+     },
+     {
+      "id": "p1b21",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       638.0,
+       407.5,
+       647.0
+      ],
+      "lines": 1,
+      "text": "C2 L08 w81 w82 w83 w84"
+     },
+     {
+      "id": "p1b22",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       626.0,
+       407.5,
+       635.0
+      ],
+      "lines": 1,
+      "text": "C2 L09 w91 w92 w93 w94"
+     },
+     {
+      "id": "p1b23",
+      "kind": "paragraph",
+      "column": 2,
+      "bbox": [
+       308.5,
+       470.0,
+       425.5,
+       623.0
+      ],
+      "lines": 13,
+      "text": "C2 L10 w101 w102 w103 w104 C2 L11 w111 w112 w113 w114 C2 L12 w121 w122 w123 w124 C2 L13 w131 w132 w133 w134 C2 L14 w141 w142 w143 w144 C2 L15 w151 w152 w153 w154 C2 L16 w161 w162 w163 w164 C2 L17 w171 w172 w173 w174 C2 L18 w181 w182 w183 w184 C2 L19 w191 w192 w193 w194 C2 L20 w201 w202 w203 w204 C2 L21 w211 w212 w213 w214 C2 L22 w221 w222 w223 w224"
+     }
+    ],
+    "char_count": 1145
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "page": 1,
+   "blocks": 23,
+   "columns": 2,
+   "source": "PDF 内容流文字（字体 ToUnicode / 标准编码解码），按版面顺序重排",
+   "bbox_unit": "pt, origin=left-bottom"
+  }
+ ],
+ "uncertainty": [],
+ "limits": [
+  "表格按文本行提取，不重建单元格结构（跨行跨列合并需人工或下游处理）。",
+  "不解析公式语义；公式按字符保留，上下标位置以 bbox 近似还原。",
+  "不处理扫描件 OCR；无文字层页面会标记为 partial 并列出页码。",
+  "加密 PDF 直接报错，不做破解。",
+  "阅读顺序基于纵向空白带判定，装饰性色块/杂志式非规则版面可能判错，相关页面写入 uncertainty。"
+ ],
+ "change_log": [
+  "v0.1.0 首版：纯标准库 PDF 解析（含 ObjStm/ToUnicode/Type0），版面重建（分栏+行+块），输出页码/bbox 证据。"
+ ],
+ "stats": {
+  "chars": 1145,
+  "seconds": 0.0
+ }
+}
