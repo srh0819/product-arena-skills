@@ -78,7 +78,7 @@ python3 scripts/notes.py --input paper.pdf --out out/ [--case-id ID] [--question
 reading-notes/
 ├── SKILL.md                  # 本文件
 ├── README.md                 # 方法说明 + 最小示例
-├── 提交说明.md                # 与赛题交付要求的对应关系
+├── SUBMISSION.md              # 与赛题交付要求的对应关系
 ├── GITHUB_URL.txt            # 作品公开链接（第一行）
 ├── scripts/
 │   ├── notes.py              # 主流程：结构树 + 卡片 + 知识点 + 问答 + 锚点校验

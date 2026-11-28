@@ -1,4 +1,4 @@
-# 提交说明（阅读10｜文献总结与结构化笔记）
+# 提交说明（提交文件 SUBMISSION.md；阅读10｜文献总结与结构化笔记）
 
 本目录是本次提交的作品：一个名为 `reading-notes` 的 Skill，用于把论文 PDF 读成**可复核**的结构化笔记。
 
@@ -49,7 +49,7 @@
 ```
 SKILL.md
 README.md
-提交说明.md
+SUBMISSION.md
 GITHUB_URL.txt
 scripts/notes.py
 scripts/layout.py

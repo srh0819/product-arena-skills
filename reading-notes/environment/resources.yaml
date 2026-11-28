@@ -24,7 +24,7 @@ resources: []
 files:
   - SKILL.md
   - README.md
-  - 提交说明.md
+  - SUBMISSION.md
   - GITHUB_URL.txt
   - scripts/notes.py
   - scripts/layout.py
