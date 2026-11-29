@@ -94,11 +94,15 @@ out/
 └── anchors.json     # 锚点 → 原文位置与校验结果
 ```
 
-> 提交包里不带 `index.jsonl`：平台的提交预检不接受 `.jsonl` 类型（会判“格式不匹配”），它只由 `notes.py` 在运行时生成。
+> 提交包里不带 `index.jsonl`、也不带示例 PDF：平台的提交预检只接受 UTF-8 文本资源，
+> `.jsonl` 与 `.pdf` 都会被判“格式不匹配”。两者都在运行时生成（`notes.py` 产出 `index.jsonl`，
+> `examples/make_example_paper.py` 产出示例 PDF）。
 
 ## 示例：自造双栏论文上的表现
 
-`examples/example_paper.pdf` 是为验证流程自造的 2 页双栏论文（标题 *Efficient Long-Document Question Answering with Sparse Retrieval*），**不是任何真实论文**，也不冒充平台案例。
+示例 PDF 是为验证流程自造的 2 页双栏论文（标题 *Efficient Long-Document Question Answering with Sparse Retrieval*），
+由 `examples/make_example_paper.py` 现场生成（`python3 examples/make_example_paper.py examples/example_paper.pdf`），
+**不是任何真实论文**，也不冒充平台案例；因为它不是文本文件，不随提交包分发。
 
 | 指标 | 结果 |
 |-|-|

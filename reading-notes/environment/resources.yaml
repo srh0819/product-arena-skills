@@ -30,7 +30,6 @@ files:
   - scripts/layout.py
   - scripts/pdfcore.py
   - examples/make_example_paper.py
-  - examples/example_paper.pdf
   - examples/example_case.json
   - examples/example_out_case/result.json
   - examples/example_out_case/notes.md

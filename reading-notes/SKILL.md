@@ -85,8 +85,7 @@ reading-notes/
 │   ├── layout.py             # 版面：行/栏/块切分与分类
 │   └── pdfcore.py            # PDF 解析：对象、流、字体、字符坐标
 ├── examples/
-│   ├── make_example_paper.py # 生成"自造示例论文"PDF（不是真实论文）
-│   ├── example_paper.pdf     # 自造示例（2 页双栏）
+│   ├── make_example_paper.py # 生成"自造示例论文"PDF（不是真实论文；PDF 不进包，运行时生成）
 │   ├── example_case.json     # 示例 case.json（6 个中文问题 + output_contract）
 │   └── example_out_case/     # 示例产物（**示例，不是正式案例结果**）
 └── environment/
@@ -96,6 +95,7 @@ reading-notes/
 ## 最小示例
 
 ```bash
+python3 examples/make_example_paper.py examples/example_paper.pdf   # 先生成示例 PDF
 python3 scripts/notes.py --input examples/example_case.json --out /tmp/example_out
 ```
 
